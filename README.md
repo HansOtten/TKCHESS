@@ -11,6 +11,6 @@ See the how to use
 ## VT100 teletype version
 - see the folder TKCHESS for VT100 for a version that uses the TTY serial I/O of the KIM-1.
 
-![screenshot](screenshots/hkschaak1.jpg)!
+![screenshot](screenshots/hkschaak1.jpg)
 
-[screenshot](screenshots/tkchessvt.jpg)
+![screenshot](screenshots/tkchessvt.jpg)
