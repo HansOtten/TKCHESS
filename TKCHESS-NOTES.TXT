@@ -1,0 +1,66 @@
+TKCHESS - KIM-1 / JUNIOR CHESS PROGRAM BY THEO KORTEKAAS
+Notes on the conversion of the scanned listing to ptasm source
+16 December 2026
+
+Line	Was	Now
+65	POS 01 = A2	POS 01 = B1
+66	POS 08 = B1	POS 08 = A2
+798	20 31 05	20 01 05
+837	JMP $0330	JMP $0200
+850	4C 58 05	4C 8C 05
+
+SOURCES
+  Listing : TKChess_scanned_listing.pdf, "De 6502 Kenner", pages 36-56
+            (HJCO 81 6502 Assembler V2.0, lines 0010-8900)
+  Binaries: TKCH1.BIN  $0000-$03FF  1024 bytes
+            TKCH5.BIN  $1780-$17E1    98 bytes
+
+BUILD
+  ptasm -65 -g1 -f00 TKCHESS.ASM TKCHESS.ptp                (MOS papertape)
+
+VERIFICATION (ptasm 1.1, 0 errors)
+  TKCH1.BIN           : 0 differences
+  TKCH5.BIN           : 0 differences
+  Symbol table        : all 134 symbols match the printed table
+  $0500-$05B3         : not in the binaries; compared with the printed
+                        object bytes, 0 differences
+
+BLACK AND WHITE VERSION
+  The binaries are the "computer plays black" version. The patch at
+  listing lines 7870-7900 overwrites $0010-$0014:
+    white: 86 90     STX WIS       black: 84 F9     STY DSPI
+           4C 80 17  JMP BREAK            4C D4 17  JMP CODE
+  For the white version, comment out STY DSPI and JMP CODE after the
+  second .ORG $0010.
+
+  The program assembles over itself on purpose: code at $0000-$0014 and
+  $0026-$0043 overlays the variables and the empty board squares.
+  The last bytes written win.
+
+LISTING DIFFERS FROM THE TAPE (source follows the tape)
+  Address  Line   Listing               Tape / source
+  $0056    1250   PTZ = $C0             $00 (listing looks retouched)
+  $009B    2340   STXZY DSPII  96 FA    STA DSPII,X  95 FA
+  $00CE    3350   NOP, RTS     EA 60    RTS, .BYTE $00  60 00
+                                        (same effect)
+  $032F    6470   BNE BJ       D0 BD    BNE BJZZ     D0 DF
+                                        (BJ is at $00EE, out of range)
+  $005B    1300   object byte 4F, operand $0E
+                                        $0E (operand agrees with tape)
+
+ADDED TO THE SOURCE
+  - STOP .EQU $003E near the top. STOP was used before it was defined,
+    so LDA STOP,X assembled as absolute (3 bytes) instead of zero page.
+    At $003E the name is now only in the comment.
+  - A block at the end, switched by #DEFINE TAPEDUMP, with bytes that
+    are in TKCH1.BIN but not in the listing: $00EF-$00FF and
+    $01F8-$01FF. They appear to be leftover monitor variables and stack
+    contents. Comment out #DEFINE TAPEDUMP to leave them out.
+
+ERRORS IN THE AUTHOR'S OPTIONAL PATCHES FIXED
+  Line 7970  JSR OPEN 20 31 05    SROPEN is at $0501: 20 01 05
+  Line 8490  JMP QCKII 4C 58 05   QCKII is at $058C:  4C 8C 05
+  Line 8360  JMP $0330            lands inside the BNE at $032F;
+                                  $0200 (CALC) looks like what was
+                                  meant. Not tested.
+ 
