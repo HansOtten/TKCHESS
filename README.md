@@ -1,7 +1,14 @@
 # TKCHESS
-A chess program for a standard KIM-1, extended version and version for VT100
+A chess program for a standard KIM-1, expanded version and version for VT100
 
-## 
+Standard version fits in a KIM-1 without extra RAM.
+The expanded version offers a table of openings.
+
+Source restored from listing, translated to English and checked against binary.
+Original documentation translated to English.
+
+# How to run
+
 Load the pap files into you KIM-1:
 - TKCHESS 1Kp.pap for a standard KIM-1
 - TKCHESS expandedp.pap for a KIM-1 with RAM above 0400
