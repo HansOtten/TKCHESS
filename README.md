@@ -1,10 +1,12 @@
 # TKCHESS
 A chess program for a standard KIM-1, expanded version and version for VT100
+Written by The Kortekaas and published several time in the Dutch KIM Club magazine.
+These versions based upon issue nr 20 with expansions.
 
-Standard version fits in a KIM-1 without extra RAM.
+Standard version fits in a KIM-1 without extra RAM. Uses LEDs and hex keybaord.
 The expanded version offers a table of openings.
 
-Source restored from listing, translated to English and checked against binary.
+Source restored from publised listing, translated to English and checked against binary.
 Original documentation translated to English.
 
 # How to run
